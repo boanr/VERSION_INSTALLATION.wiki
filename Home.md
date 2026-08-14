@@ -4,8 +4,9 @@
 
 
 WINDOS VERSION SEARCH :=WINVER
-Windows 10 會壓縮記憶體來省空間，但壓縮本身也吃 CPU 和記憶體。在小機器上關掉反而比較順。
+
 # Memory Compression# 
+Windows 10 會壓縮記憶體來省空間，但壓縮本身也吃 CPU 和記憶體。在小機器上關掉反而比較順。
 ## # 停用
  Disable-MMAgent -mc
 
