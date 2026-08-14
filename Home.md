@@ -16,7 +16,8 @@ Select-Object -First 20 Name,
 # 關閉防火牆# 
 Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False
 ``
-
+# Windows 搜尋索引服務# 
+Stop-Service WSearch
 
 # Memory Compression# 
 Windows 10 會壓縮記憶體來省空間，但壓縮本身也吃 CPU 和記憶體。在小機器上關掉反而比較順。
