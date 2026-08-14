@@ -46,11 +46,8 @@ Set-MpPreference -DisableIntrusionPreventionSystem $true -DisableIOAVProtection 
 # OneDrive
 不需要雲端同步的話，把 OneDrive 從檔案總管隱藏掉：
 ## # 停用
-$regkey1 = 'Registry::HKEY_CLASSES_ROOT\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6}'
-
-$regkey2 = 'Registry::HKEY_CLASSES_ROOT\Wow6432Node\CLSID\{018D5C66-4533-4307-9B53-224DE2ED1FE6}'
-
-Set-ItemProperty -Path $regkey1, $regkey2 -Name System.IsPinnedToNameSpaceTree -Value 0
+reg delete "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v OneDrive /f
+C:\Windows\SysWOW64\OneDriveSetup.exe /uninstall
 
 ## # 啟用
 Set-ItemProperty -Path $regkey1, $regkey2 -Name System.IsPinnedToNameSpaceTree -Value 1
