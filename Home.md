@@ -5,6 +5,13 @@
 
 WINDOS VERSION SEARCH :=WINVER
 
+# 查看記憶體
+Get-Process |
+Sort-Object WorkingSet -Descending |
+Select-Object -First 20 Name,
+@{N="Memory(MB)";E={:Round($_.WorkingSet64/1MB,0)}}
+
+
 
 # 關閉防火牆# 
 Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False
