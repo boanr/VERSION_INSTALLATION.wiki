@@ -63,4 +63,42 @@ C:\Windows\SysWOW64\OneDriveSetup.exe /uninstall
 ## # 啟用
 Set-ItemProperty -Path $regkey1, $regkey2 -Name System.IsPinnedToNameSpaceTree -Value 1
 
+ sysdm.cpl-> 進階 -> 效能設定 -> 進階 -> 虛擬記憶體，將其改為「系統管理大小」或手動設為 16GB 以上。
 
+
+【安裝軟體時閃退】
+結束背景程序：打開工作管理員，強制關閉所有帶有 setup.exe、msiexec.exe 或 ISSetupPrereq.exe 的背景行程。
+
+重設安裝服務：按 Win + R 鍵輸入 cmd，依序執行 msiexec /unregister 與 msiexec /regserver，完成後重新開機。
+
+清除暫存快取：刪除 C:\Program Files\Common Files\InstallShield\Professional\RunTime 內的衝突殘留檔案。
+
+清理干净系统和您系统账户下的 Temp 目录
+
+ sysdm.cpl-> 進階 -> 效能設定 -> 資料執行防止 -> 為所有windos程式與服務...，選擇安裝程序。
+
+2.檢查 windos installer 是否正常啟動
+services.msc>>windos Installer是否正式啟動
+
+3.gpedit.msc>>系統管理範本>>>windos 元件>>>>>windos  Installer>>禁止使用者安裝 設定未配置
+
+4.optionalfeatures>>把 .net 3.5 4.8打開
+
+5.sfc /scannow
+
+Dism /Online /Cleanup-Image /ScanHealth
+
+Dism /Online /Cleanup-Image /RestoreHealth
+
+如果按 Install 就立刻閃退 優先
+
+setup.exe /v"/L*v C:\temp\install.log" /debuglog"C:\temp\setup.log"
+
+這是分開
+setup.exe /debuglog"C:\temp\setup.log"
+
+setup.exe /v"/L*v C:\temp\install.log" 
+
+產生客戶的完整 Log
+
+msiexec /i "MacroFlow 4.1.msi" /L*v C:\temp\client.log
