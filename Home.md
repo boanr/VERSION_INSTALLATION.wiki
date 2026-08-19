@@ -102,3 +102,28 @@ setup.exe /v"/L*v C:\temp\install.log"
 產生客戶的完整 Log
 
 msiexec /i "MacroFlow 4.1.msi" /L*v C:\temp\client.log
+
+
+
+
+C:\Users\HOYETEK03\AppData\Local\Downloaded Installations
+
+C:\Users\HOYETE~1\AppData\Local\Temp
+
+C:\Users\HOYETEK03\AppData\Roaming
+
+C:\Users\HOYETEK03\AppData\Roaming\Microsoft\Windows\Network Shortcuts
+
+C:\Users\HOYETEK03\AppData\Roaming\Microsoft\Windows\Printer Shortcuts
+
+C:\Users\HOYETEK03\AppData\Roaming\Microsoft\Windows\Recent
+
+C:\Users\HOYETEK03\AppData\Roaming\Microsoft\Windows\SendTo
+
+C:\Users\HOYETEK03\AppData\Roaming\Microsoft\Windows\Templates
+
+C:\ProgramData
+
+C:\Users\HOYETEK03\AppData\Local
+
+
